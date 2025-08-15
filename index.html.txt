@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Guidelines</title>
+    <!-- PWA Manifest Link -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Notification Guidelines</h1>
+            <p class="text-md text-gray-600 mt-2">Select an incident type to view specific notification requirements.</p>
+        </header>
+
+        <main>
+            <!-- General Guidelines Accordion -->
+            <div class="bg-white rounded-lg shadow-md mb-6">
+                <button id="guidelines-toggle" class="w-full text-left p-4 font-semibold text-lg text-gray-700 hover:bg-gray-50 rounded-t-lg focus:outline-none flex justify-between items-center">
+                    General Notification Guidelines & Legend
+                    <svg id="guidelines-arrow" class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="guidelines-content" class="accordion-content border-t border-gray-200">
+                    <div class="p-4 space-y-3 text-gray-700">
+                        <p><strong class="font-semibold text-gray-800">Order of Notification:</strong> When making notifications, prioritize alphabetical precedence from left to right on the matrix. For instance, first notify all entities marked with "A," then "B," and so on.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong class="font-semibold">"A" - Immediate Notification:</strong> Notify as soon as you have the SALT (Size-Activity-Location-Time) information. Reaccomplish this notification once you have the full 5W+H (Who, What, When, Where, Why, How).</li>
+                            <li><strong class="font-semibold">"E" - If a response is required by that organization:</strong> This determination should be deferred to the On Scene Commander, Incident Commander, or Flight Chief.</li>
+                            <li><strong class="font-semibold">"I" - If value is $10,000 or higher.</strong></li>
+                            <li><strong class="font-semibold">"N" - If involves Air Force Affiliated Subject/Victim:</strong> This includes Active Duty personnel, Civilians, or AF Dependents.</li>
+                            <li><strong class="font-semibold">"Q" - If children (under 18) are involved</strong> in the incident OR are a witness to the incident.</li>
+                            <li><strong class="font-semibold">"S" - If incident involves an O-6 / E-9 / GS-15 / DV Level or HIGHER in rank.</strong></li>
+                            <li><strong class="font-semibold">"T" - Only If directed by MSgt Flight Chief, or SF Unit Leadership.</strong></li>
+                            <li><strong class="font-semibold">"X" - NOTIFY:</strong> This notification should be made as soon as you have the 5W+H information.</li>
+                            <li><strong class="font-semibold">"Y" - If incident causes / necessitates installation gate closure over 10 minutes.</strong></li>
+                            <li><strong class="font-semibold">"Z" - Notification for Duty and Non-Duty Hours:</strong>
+                                <ul class="list-disc list-inside ml-6">
+                                    <li>During Duty Hours (0800-1700): Notify via phone or text.</li>
+                                    <li>During Non-Duty Hours (1701-0759): Notify via text message and email.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Special Notes Accordion -->
+            <div class="bg-white rounded-lg shadow-md mb-6">
+                <button id="notes-toggle" class="w-full text-left p-4 font-semibold text-lg text-gray-700 hover:bg-gray-50 rounded-t-lg focus:outline-none flex justify-between items-center">
+                    Special Notes for Notifications
+                    <svg id="notes-arrow" class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div id="notes-content" class="accordion-content border-t border-gray-200">
+                    <div class="p-4 space-y-3 text-gray-700">
+                         <p><strong class="font-semibold text-gray-800">SF GOV Damage/Inoperability:</strong> The VCO must be notified immediately if any SF Government Owned Vehicle (GOV) is damaged or becomes inoperable for any reason.</p>
+                         <p><strong class="font-semibold text-gray-800">Incidents Involving SF Members or Family Members:</strong> For these incidents, ensure you notify appropriate Section Leads (S1/S2/S3/S4/S5) in addition to the 1st Sgt, SFM, and Commander. This specific notification utilizes the "Z" notification condition.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incident Selector -->
+            <div class="mb-6">
+                <label for="incident-select" class="block text-lg font-medium text-gray-800 mb-2">Select Incident Type:</label>
+                <select id="incident-select" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="">-- Please choose an incident --</option>
+                </select>
+            </div>
+
+            <!-- Notification Details Display -->
+            <div id="notification-details" class="bg-white p-6 rounded-lg shadow-md min-h-[200px]">
+                 <div id="initial-message" class="text-center text-gray-500 flex flex-col items-center justify-center h-full">
+                    <svg class="w-12 h-12 mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    <p>Notification details will appear here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA ---
+        // This object holds all the notification data parsed from the user's text.
+        const notificationData = {
+            "legend": {
+                "A": "Immediate Notification (SALT/5W+H)",
+                "E": "If a response is required by that organization",
+                "I": "If value is $10,000 or higher",
+                "N": "If involves Air Force Affiliated Subject/Victim",
+                "Q": "If children (under 18) are involved",
+                "S": "If incident involves O-6 / E-9 / GS-15 / DV or higher",
+                "T": "Only If directed by MSgt Flight Chief, or SF Unit Leadership",
+                "X": "NOTIFY (as soon as you have 5W+H)",
+                "Y": "If gate closure over 10 minutes",
+                "Z": "Notification for Duty/Non-Duty Hours"
+            },
+            "incidents": [
+                {
+                    "name": "Abduction/Kidnapping (On- /Off-Base)",
+                    "notifications": {
+                        "A": ["Biloxi EOD", "Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate", "TOWER"],
+                        "E": ["Emergency Rm/KMC"],
+                        "N": ["Photographer"],
+                        "X": ["Local Law Enforcement", "AF Fire Department", "SARC/SVC", "AFOSI On-Call Agent", "BASE OPS", "Member's AFFirst Sgt", "Family Advocacy", "Behavioral Health", "On Duty FC"]
+                    }
+                },
+                {
+                    "name": "Active Shooter",
+                    "notifications": {
+                        "A": ["AF Fire Department", "Emergency Rm/KMC", "Biloxi EOD", "Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate", "TOWER", "BASE OPS", "Member's AFFirst Sgt", "Family Advocacy", "Behavioral Health", "AT/FP", "On Duty FC", "SF Operations Supt", "SF Operations Officer", "SFM", "SF Commander", "MSG Commander", "81 TRW Safety", "Wing Commander", "Exec Blotter"],
+                        "E": ["Local Law Enforcement", "SARC/SVC", "Command Post"],
+                        "N": ["Photographer"],
+                        "X": ["AFOSI On-Call Agent"]
+                    }
+                },
+                {
+                    "name": "Aircraft Crash",
+                    "notifications": {
+                        "A": ["AF Fire Department", "Emergency Rm/KMC", "Biloxi EOD", "Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate", "TOWER", "BASE OPS", "Member's AFFirst Sgt", "Family Advocacy", "Behavioral Health", "AT/FP", "On Duty FC", "SF Operations Supt", "SF Operations Officer", "SFM", "SF Commander", "MSG Commander", "81 TRW Safety", "Wing Commander", "Exec Blotter"],
+                        "E": ["Local Law Enforcement", "SARC/SVC", "Command Post"],
+                        "X": ["Photographer", "AFOSI On-Call Agent"]
+                    }
+                },
+                {
+                    "name": "Aircraft In-Flight Emergency (IFE) - OTHER",
+                    "notifications": {
+                        "A": ["AF Fire Department", "Emergency Rm/KMC", "Biloxi EOD", "Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate", "TOWER", "BASE OPS", "Member's AFFirst Sgt", "Family Advocacy", "Behavioral Health", "AT/FP", "On Duty FC", "SF Operations Supt", "SF Operations Officer", "SFM", "SF Commander", "MSG Commander", "81 TRW Safety", "Wing Commander", "Exec Blotter"],
+                        "E": ["Local Law Enforcement", "Command Post"],
+                        "X": ["Photographer", "AFOSI On-Call Agent"]
+                    }
+                },
+                {
+                    "name": "Alarm Activation (AA&E)",
+                    "notifications": {
+                        "X": ["BASE OPS", "On Duty FC"],
+                        "Y": ["AF Fire Department", "Emergency Rm/KMC", "Biloxi EOD", "Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge"],
+                        "Z": ["Local Law Enforcement"]
+                    }
+                },
+                {
+                    "name": "Animal Bite / Incidents / Failure to Control Pet",
+                    "notifications": {
+                        "E": ["Local Law Enforcement", "AF Fire Department", "Emergency Rm/KMC", "Biloxi EOD", "Photographer"],
+                        "N": ["SARC/SVC"],
+                        "T": ["Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate"],
+                        "X": ["AFOSI On-Call Agent", "TOWER", "BASE OPS", "On Duty FC"]
+                    }
+                },
+                {
+                    "name": "Arrest / Apprehension",
+                    "notifications": {
+                        "N": ["Local Law Enforcement"],
+                        "S": ["Emergency Rm/KMC", "Biloxi EOD"],
+                        "X": ["AF Fire Department", "Photographer", "SARC/SVC", "On Duty FC"],
+                        "Z": ["Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate", "AFOSI On-Call Agent", "TOWER", "BASE OPS", "Member's AFFirst Sgt"]
+                    }
+                },
+                 {
+                    "name": "Armed Robbery / Attempted Armed Robbery",
+                    "notifications": {
+                        "A": ["Local Law Enforcement", "AF Fire Department", "Biloxi EOD", "Akima S5 - Physical Security", "S5 - ESS", "On-Call Judge", "Advocate", "TOWER", "BASE OPS", "Member's AFFirst Sgt", "Family Advocacy", "Behavioral Health", "AT/FP", "On Duty FC", "SF Operations Supt", "SF Operations Officer
